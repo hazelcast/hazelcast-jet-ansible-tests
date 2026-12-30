@@ -90,7 +90,7 @@ public class SqlStreamToStreamJoinSoakTest extends AbstractJetSoakTest {
                 + ", 'auto.offset.reset'='earliest'"
                 + ")"
         );
-        AbstractJetSoakTest.assertEquals(0L, sourceMappingCreateResult.updateCount());
+        AbstractJetSoakTest.assertFalse(sourceMappingCreateResult.isRowSet());
 
         try (ItemProducer producer = new ItemProducer(brokerUri)) {
             producer.produceItems(

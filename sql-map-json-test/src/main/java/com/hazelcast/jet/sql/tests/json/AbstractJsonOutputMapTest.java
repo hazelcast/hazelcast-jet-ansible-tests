@@ -44,7 +44,7 @@ public abstract class AbstractJsonOutputMapTest extends AbstractJsonMapTest {
                 ")";
 
         try (SqlResult result = client.getSql().execute(sqlCreateMappingQueryString)) {
-            assertEquals(result.updateCount(), 0L);
+            assertFalse(result.isRowSet());
         }
     }
 
@@ -57,7 +57,7 @@ public abstract class AbstractJsonOutputMapTest extends AbstractJsonMapTest {
                 + " FROM TABLE(generate_series(1,100))";
 
         try (SqlResult result = client.getSql().execute(dml)) {
-            assertEquals(result.updateCount(), 0L);
+            assertFalse(result.isRowSet());
         }
     }
 }

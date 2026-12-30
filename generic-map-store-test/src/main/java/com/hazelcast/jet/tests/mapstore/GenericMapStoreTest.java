@@ -66,7 +66,7 @@ public class GenericMapStoreTest extends AbstractJetSoakTest {
             + "TYPE JDBC "
             + "OPTIONS('jdbcUrl'='" + connectionUrl + "')"
         );
-        AbstractJetSoakTest.assertEquals(0L, createDataConnResult.updateCount());
+        AbstractJetSoakTest.assertFalse(createDataConnResult.isRowSet());
 
         MapConfig mapConfig = new MapConfig(tableName);
         MapStoreConfig mapStoreConfig = new MapStoreConfig()

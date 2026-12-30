@@ -177,7 +177,7 @@ public class SqlStreamToStreamFaultToleranceTest extends AbstractJetSoakTest {
                         + ", '" + SqlConnector.OPTION_VALUE_FORMAT + "'='json-flat'"
                         + ")"
         );
-        AbstractJetSoakTest.assertEquals(0L, sourceMappingCreateResult.updateCount());
+        AbstractJetSoakTest.assertFalse(sourceMappingCreateResult.isRowSet());
 
         String sinkTopicName = name + "_" + sinkName;
         SqlResult sinkMappingCreateResult = sqlService.execute(
@@ -192,7 +192,7 @@ public class SqlStreamToStreamFaultToleranceTest extends AbstractJetSoakTest {
                         + ", '" + SqlConnector.OPTION_VALUE_FORMAT + "'='json-flat'"
                         + ")"
         );
-        AbstractJetSoakTest.assertEquals(0L, sinkMappingCreateResult.updateCount());
+        AbstractJetSoakTest.assertFalse(sinkMappingCreateResult.isRowSet());
 
         sqlService.execute("CREATE VIEW " + name + "_" + viewName1 + " AS "
                 + "SELECT * FROM TABLE(IMPOSE_ORDER(TABLE "
@@ -233,7 +233,7 @@ public class SqlStreamToStreamFaultToleranceTest extends AbstractJetSoakTest {
                         "SELECT v1.event_tick, * FROM " + sqlName + "_" + viewName1 + " v1 " +
                         "JOIN " + sqlName + "_" + viewName2 + " v2 ON v1.event_time = v2.event_time"
         )) {
-            assertEquals(0L, createJobResult.updateCount());
+            assertFalse(createJobResult.isRowSet());
         }
     }
 
@@ -249,6 +249,6 @@ public class SqlStreamToStreamFaultToleranceTest extends AbstractJetSoakTest {
                         + " NOT SHARED "
                         + "OPTIONS ( " + propertiesToOptions(kafkaProps) + ")"
         );
-        AbstractJetSoakTest.assertEquals(0L, createDataConnResult.updateCount());
+        AbstractJetSoakTest.assertFalse(createDataConnResult.isRowSet());
     }
 }

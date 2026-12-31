@@ -217,7 +217,6 @@ public class MongoSqlTest extends AbstractJetSoakTest {
 
     private void executeQueryWithNoErrorAssert(final String query, final Object... arguments) {
         try (SqlResult sqlResult = sqlService.execute(query, arguments)) {
-            // updateCount() is deprecated for removal since 5.6 and now always returns 0 for DML/DDL,
             assertFalse(sqlResult.isRowSet());
         }
     }

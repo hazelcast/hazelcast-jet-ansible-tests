@@ -82,7 +82,7 @@ public abstract class AbstractJsonInputMapTest extends AbstractJsonMapTest {
                 ")";
 
         try (SqlResult result = client.getSql().execute(sqlCreateMappingQueryString)) {
-            assertEquals(result.updateCount(), 0L);
+            assertFalse(result.isRowSet());
         }
     }
 

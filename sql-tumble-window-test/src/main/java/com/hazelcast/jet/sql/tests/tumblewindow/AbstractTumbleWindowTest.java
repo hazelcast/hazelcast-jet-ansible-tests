@@ -89,7 +89,7 @@ public abstract class AbstractTumbleWindowTest extends AbstractJetSoakTest {
                 + ", 'auto.offset.reset'='earliest'"
                 + ")"
         );
-        assertEquals(0L, sourceMappingCreateResult.updateCount());
+        assertFalse(sourceMappingCreateResult.isRowSet());
 
         producerTask.produceTradeRecords(EVENT_START_TIME, false);
         Util.sleepMillis(queryTimeout);
@@ -216,7 +216,7 @@ public abstract class AbstractTumbleWindowTest extends AbstractJetSoakTest {
                 // ingest data to Kafka using new timestamps
                 try (SqlResult res = produceTradeRecords(
                         currentEventStartTime.getAndAdd(EVENT_WINDOW_COUNT), includeLateEvent)) {
-                    AbstractJetSoakTest.assertEquals(0L, res.updateCount());
+                    AbstractJetSoakTest.assertFalse(res.isRowSet());
                 } catch (HazelcastSqlException e) {
                     logger.warning("Failed to produce new records. Retrying in 10 seconds.", e);
                     Util.sleepSeconds(PRODUCER_RETRY_DELAY_SECONDS);
